@@ -341,7 +341,12 @@
       a.download = 'rideshare-mileage-log.csv';
       a.click();
     }
-
+    function clearLog() {
+      shifts = [];
+      localStorage.removeItem('driverShifts');
+      renderShifts();
+    }
+    
     calculateSavings();
     renderShifts();
   </script>
