@@ -193,7 +193,7 @@
       <p style="font-size: 0.9rem; color: var(--muted);">
         Partner Referral Code: <span class="code-badge">P9CBAQ</span>
       </p>
-      <a href="https://teslarented.com" target="_blank" rel="noopener noreferrer" class="btn">
+      <a href="https://www.teslarented.com/p/P9CBAQ" target="_blank" rel="noopener noreferrer" class="btn">
         Check Availability &amp; Official Terms →
       </a>
       <p class="note">
@@ -315,4 +315,35 @@
         alert('Please enter a date and miles driven.');
         return;
       }
+            shifts.unshift({ date, miles, expense });
+      localStorage.setItem('driverShifts', JSON.stringify(shifts));
+
+      document.getElementById('shiftMiles').value = '';
+      document.getElementById('shiftExpense').value = '';
+      renderShifts();
+    }
+
+    function exportCSV() {
+      if (shifts.length === 0) {
+        alert('No shifts to export yet.');
+        return;
+      }
+      let csv = 'Date,Miles,Expenses\n';
+      shifts.forEach((s) => {
+        csv += `${s.date},${s.miles},${s.expense}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rideshare-mileage-log.csv';
+      a.click();
+    }
+
+    calculateSavings();
+    renderShifts();
+  </script>
+</body>
+</html>
+
 
